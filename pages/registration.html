@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>הרשמה</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>html,body{height:100%;}</style>
+</head>
+<body class="auth-page">
+  <header id="main-header"></header>
+  <main class="auth-container" aria-labelledby="reg-title">
+    <section class="auth-card" role="region" aria-label="טופס הרשמה">
+      <h1 id="reg-title" class="auth-title">הרשמה</h1>
+      <p class="auth-subtitle">צרו חשבון חדש כדי ליהנות מהמבצעים והשירותים שלנו.</p>
+      <form id="registrationForm" class="auth-form">
+        <div class="row">
+          <label for="email">אימייל</label>
+          <input type="email" id="email" required placeholder="name@example.com" autocomplete="email" />
+        </div>
+        <div class="row">
+          <label for="password">סיסמה</label>
+          <input type="password" id="password" required placeholder="••••••••" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn-primary btn-wide">הרשמה</button>
+      </form>
+      <p class="auth-alt">כבר רשומים?
+        <a class="link" href="login.html">להתחבר</a>
+      </p>
+    </section>
+  </main>
+
+  <footer id="main-footer" role="contentinfo"></footer>
+
+  <script type="module" src="../ts/main.js"></script>
+  <script type="module" src="../ts/registration.js"></script>
+</body>
+</html>

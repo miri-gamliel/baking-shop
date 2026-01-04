@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>העגלה | BakeShop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preload" href="../ts/cart.js" as="script" />
+</head>
+<body>
+  <header id="main-header"></header>
+
+  <main class="container cart-container">
+    <h1 class="sr-only" aria-live="polite">העגלה שלך</h1>
+
+    <div class="cart-toolbar">
+      <label class="check-all">
+        <input id="check-all" type="checkbox" /> לבחור הכל
+      </label>
+      <div id="selected-count" aria-live="polite"></div>
+    </div>
+
+    <div class="cart-layout">
+      <aside class="cart-summary" aria-label="סיכום הזמנה">
+        <div class="summary-card">
+          <div class="row"><span>סכום פריטים</span><span id="sum-items">₪0.00</span></div>
+          <div class="row"><span>משלוח</span><span id="sum-shipping">₪0.00</span></div>
+          <div class="row"><span>סה"כ</span><strong id="total-sum">₪0.00</strong></div>
+          <button id="checkout-btn" class="btn-primary" aria-haspopup="dialog">מעבר לתשלום</button>
+          <div class="payments" aria-label="אמצעי תשלום">
+            <img class="pay-logo" src="/images/visa.webp" alt="Visa" onerror="this.style.display='none'" />
+            <img class="pay-logo" src="/images/jcb.webp" alt="Mastercard" onerror="this.style.display='none'" />
+            <img class="pay-logo" src="/images/דיס.webp" alt="American Express" onerror="this.style.display='none'" />
+            <img class="pay-logo" src="/images/תשלום.webp" alt="PayPal" onerror="this.style.display='none'" />
+            <img class="pay-logo" src="/images/אמריקן.webp" alt="Apple Pay" onerror="this.style.display='none'" />
+          </div>
+          <ul class="cart-notes">
+            <li>התשלום מאובטח ומוצפן.</li>
+            <li>ניתן להחזיר מוצרים שלא נפתחו בהתאם למדיניות.</li>
+            <li>שירות לקוחות זמין בימים א׳–ה׳ בין 9:00–17:00.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="cart-area">
+        <ul id="cart-list" class="cart-list" aria-live="polite"></ul>
+        <div id="cart-empty" class="empty-state" hidden>העגלה ריקה.</div>
+      </section>
+    </div>
+  </main>
+
+
+
+  <footer id="main-footer" role="contentinfo"></footer>
+
+  <div id="checkout-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content" role="document">
+      <button class="modal-close" data-close aria-label="סגירה">×</button>
+      <div class="modal-body">
+        <h3>תשלום</h3>
+        <div class="checkout-summary" aria-label="סיכום הזמנה">
+          <div class="sum-card">
+            <div class="sum-title">סה"כ לתשלום</div>
+            <div class="sum-value" id="co-sum">₪0.00</div>
+            <div id="co-badge" class="sum-badge"></div>
+          </div>
+          <div class="sum-card">
+            <div class="sum-title">מס׳ פריטים נבחרים</div>
+            <div class="sum-value" id="co-count">0</div>
+          </div>
+        </div>
+        <div class="row" style="justify-content:flex-start; gap:16px; margin:4px 0 12px; color:#555;">
+          <div>סכום פריטים: <strong id="co-items">₪0.00</strong></div>
+          <div>משלוח: <strong id="co-ship">₪0.00</strong></div>
+        </div>
+        <form id="payment-form" class="checkout-form">
+          <fieldset>
+            <legend>פרטי תשלום</legend>
+            <label>שם בעל הכרטיס<input name="name" required /></label>
+            <label>מספר כרטיס<input name="card" inputmode="numeric" pattern="[0-9\s]{12,19}" required /></label>
+            <div class="row">
+              <label>תוקף<input name="exp" placeholder="MM/YY" required /></label>
+              <label>CVV<input name="cvv" inputmode="numeric" pattern="[0-9]{3,4}" required /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>כתובת למשלוח</legend>
+            <p class="form-hint">אם שמרת כתובת בפרופיל היא תופיע כאן אוטומטית. ניתן לערוך ולשמור.</p>
+            <label>טלפון ליצירת קשר
+              <input id="addr-phone" name="phone" inputmode="tel" placeholder="05x-xxxxxxx" required />
+            </label>
+            <label>רחוב<input id="addr-street" name="street" autocomplete="address-line1" required /></label>
+            <div class="row">
+              <label>מס׳ בית<input id="addr-house" name="houseNumber" autocomplete="address-line2" required /></label>
+              <label>עיר<input id="addr-city" name="city" autocomplete="address-level2" required /></label>
+            </div>
+            <label>מיקוד<input id="addr-zip" name="zip" inputmode="numeric" pattern="[0-9]{4,7}" autocomplete="postal-code" required /></label>
+          </fieldset>
+
+          <div id="pay-errors" class="form-errors" aria-live="polite"></div>
+          <div class="row" style="justify-content:flex-end; gap:8px; margin-top:8px;">
+            <button class="btn-outline" type="button" data-close>ביטול</button>
+            <button class="btn-primary" type="submit">שלם עכשיו</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="../ts/main.js"></script>
+  <script type="module" src="../ts/cart.js"></script>
+</body>
+</html>

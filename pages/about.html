@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אודות — BakeShop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="main-header" role="banner" aria-label="כותרת עליונה"></header>
+
+  <main id="main-content">
+    <section class="about-hero section" aria-label="אודות BakeShop">
+      <div class="container">
+        <h1 class="sec-title">הסיפור של BakeShop</h1>
+        <p class="lead">מאפייה? לא. חנות שהיא השראה — כדי שלכל אחד תהיה את האפשרות לאפות בסטייל, בקלות, ובחום של בית.</p>
+      </div>
+    </section>
+
+    <section class="about-values section" aria-label="הערכים שלנו">
+      <div class="container features-grid">
+        <article class="card feature">
+          <h3>איכות ללא פשרות</h3>
+          <p>אנחנו בוחרים מוצרים שנבדקו במטבח האמיתי: עמידים, מדויקים, וכאלה שעושים חשק לאפות עוד.</p>
+        </article>
+        <article class="card feature">
+          <h3>שירות שהוא משפחה</h3>
+          <p>ייעוץ חם וסבלני, המלצות פרקטיות, וזמינות אמיתית — כדי שתרגישו שמישהו איתכם בתהליך.</p>
+        </article>
+        <article class="card feature">
+          <h3>יצירתיות וטעם</h3>
+          <p>קולקציות עונתיות, קישוטים מיוחדים והשראות למתכונים — כדי שהאפייה תהיה גם חוויה אסתטית.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-timeline section" aria-label="הדרך שלנו">
+      <div class="container">
+        <h2 class="sec-title">מהתשוקה למקצוע</h2>
+        <ul class="timeline">
+          <li>
+            <div class="dot"></div>
+            <div class="content">
+              <h4>2018 — מתחילים</h4>
+              <p>הרעיון נולד: להנגיש ציוד אפייה איכותי לכל חובב/ת ביתי/ת.</p>
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div class="content">
+              <h4>2020 — אתר אונליין</h4>
+              <p>השקת החנות הדיגיטלית, עם משלוחים לכל רחבי הארץ ותמיכה צמודה.</p>
+            </div>
+          </li>
+          <li>
+            <div class="dot"></div>
+            <div class="content">
+              <h4>2023 — גדלים יחד</h4>
+              <p>מצטרפים מותגים חדשים, מועדון לקוחות, והשראות עיצוב לעוגות וקינוחים.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about-stats section" aria-label="במספרים">
+      <div class="container stats">
+        <div class="stat card">
+          <div class="num" data-target="5000" data-prefix="+">0</div>
+          <div class="label">לקוחות מרוצים</div>
+        </div>
+        <div class="stat card">
+          <div class="num" data-target="1200" data-prefix="+">0</div>
+          <div class="label">מוצרים איכותיים</div>
+        </div>
+        <div class="stat card">
+          <div class="num" data-target="48" data-suffix=" שעות">0</div>
+          <div class="label">משלוח ממוצע</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-cta section" aria-label="הצטרפות לקהילה">
+      <div class="container cta">
+        <h2>מצטרפים לקהילת האופים</h2>
+        <p>טיפים, רעיונות, ומבצעים מיוחדים — הירשמו לניוזלטר שלנו.</p>
+        <form class="newsletter" onsubmit="event.preventDefault(); alert('תודה שנרשמת!');">
+          <label>
+            <span class="sr-only">אימייל</span>
+            <input type="email" placeholder="האימייל שלך" required />
+          </label>
+          <button class="btn-primary" type="submit">הרשמה</button>
+        </form>
+      </div>
+    </section>
+
+ 
+  </main>
+
+  <footer id="main-footer" role="contentinfo"></footer>
+
+  <script type="module" src="/ts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אישור הזמנה | BakeShop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header id="main-header"></header>
+
+  <main class="container" id="main-content">
+    <section class="card" style="padding:16px; margin:16px 0;">
+      <h1 style="margin-top:0;">תודה! ההזמנה נקלטה</h1>
+      <p>להלן סיכום ההזמנה שלך:</p>
+      <div id="order-summary"></div>
+      <div class="row" style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+        <strong>סה"כ לתשלום:</strong>
+        <strong id="order-total">₪0.00</strong>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <a class="btn-primary" href="/pages/products.html">להמשיך לקניות</a>
+        <a class="btn-outline" href="/index.html">עמוד הבית</a>
+      </div>
+    </section>
+  </main>
+
+ 
+
+  <footer id="main-footer" role="contentinfo"></footer>
+
+  <script type="module" src="../ts/main.js"></script>
+  <script type="module" src="../ts/confirm.js"></script>
+</body>
+</html>

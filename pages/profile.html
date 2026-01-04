@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הפרופיל שלי | BakeShop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header id="main-header"></header>
+  <main class="container" style="max-width:760px;">
+    <h1>הפרופיל שלי</h1>
+
+    <section class="card" aria-label="פרטי משתמש">
+      <form id="profile-form" class="admin-form">
+        <div class="row"><label for="firstName">שם פרטי</label><input id="firstName" /></div>
+        <div class="row"><label for="lastName">שם משפחה</label><input id="lastName" /></div>
+        <div class="row"><label for="phone">טלפון</label><input id="phone" inputmode="tel" placeholder="05x-xxxxxxx" /></div>
+
+        <h3 style="margin-top:16px;">כתובת מגורים</h3>
+        <div class="row"><label for="street">רחוב</label><input id="street" /></div>
+        <div class="row">
+          <label for="houseNumber">מס׳ בית</label><input id="houseNumber" />
+          <label for="city">עיר</label><input id="city" />
+        </div>
+        <div class="row"><label for="zip">מיקוד</label><input id="zip" inputmode="numeric" /></div>
+
+        <div id="profile-errors" class="form-errors" aria-live="polite"></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
+          <button class="btn-primary" type="submit">שמירה</button>
+        </div>
+      </form>
+      <div id="profile-msg" class="toast" aria-live="polite"></div>
+    </section>
+  </main>
+
+
+
+  <footer id="main-footer" role="contentinfo"></footer>
+
+  <script type="module" src="../ts/main.js"></script>
+  <script type="module" src="../ts/profile.js"></script>
+</body>
+</html>

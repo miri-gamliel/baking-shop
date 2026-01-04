@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ניהול המערכת | BakeShop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header id="main-header"></header>
+
+  <main id="main-content" class="container wide-container">
+    <section class="admin card" style="padding:16px; margin:16px 0;">
+      <h1 style="margin:0 0 12px;">לוח ניהול</h1>
+
+      <div role="tablist" aria-label="אזורי ניהול" class="admin-tabs">
+        <button role="tab" aria-selected="true" aria-controls="tab-users" id="tabbtn-users" data-tab="users" class="tab-btn">משתמשים</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-products" id="tabbtn-products" data-tab="products" class="tab-btn">מוצרים</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-orders" id="tabbtn-orders" data-tab="orders" class="tab-btn">הזמנות</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-stats" id="tabbtn-stats" data-tab="stats" class="tab-btn">סטטיסטיקות</button>
+      </div>
+
+      <div class="tab-panels">
+        <section id="tab-users" role="tabpanel" aria-labelledby="tabbtn-users" class="tab-panel"></section>
+        <section id="tab-products" role="tabpanel" aria-labelledby="tabbtn-products" class="tab-panel" hidden></section>
+        <section id="tab-orders" role="tabpanel" aria-labelledby="tabbtn-orders" class="tab-panel" hidden></section>
+        <section id="tab-stats" role="tabpanel" aria-labelledby="tabbtn-stats" class="tab-panel" hidden></section>
+      </div>
+      <!-- Admin modal for product add/edit -->
+      <div id="admin-modal" class="modal" aria-hidden="true" aria-labelledby="admin-modal-title" role="dialog">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-content" style="max-width: 760px;">
+          <button class="modal-close" data-close aria-label="סגור">×</button>
+          <div id="admin-modal-body" style="padding:16px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+  <footer id="main-footer" role="contentinfo"></footer>
+
+  <script type="module" src="../ts/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="../ts/admin.js"></script>
+</body>
+</html>

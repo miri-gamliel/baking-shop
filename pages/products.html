@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>המוצרים | BakeShop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header id="main-header"></header>
+
+  <main class="container products-container">
+    <section id="promo-banner" aria-live="polite" class="promo-banner"></section>
+
+    <div class="products-toolbar" role="region" aria-label="חיפוש ומיון">
+      <input id="products-search" type="search" placeholder="חיפוש מוצרים..." aria-label="חיפוש מוצרים" />
+      <select id="sort-select" aria-label="מיון לפי">
+        <option value="price-asc">מחיר: נמוך לגבוה</option>
+        <option value="price-desc">מחיר: גבוה לנמוך</option>
+        <option value="name-asc">א-ת</option>
+        <option value="name-desc">ת-א</option>
+      </select>
+    </div>
+
+    <div class="products-layout">
+      <aside class="sidebar" aria-label="מסננים">
+        <div class="card">
+          <h3>קטגוריות</h3>
+          <ul id="filter-categories" class="filter-list"></ul>
+        </div>
+        <div class="card">
+          <h3>טווח מחיר</h3>
+          <div class="price-range">
+            <div class="range-row">
+              <input id="min-range" type="range" min="0" max="1000" value="0" aria-label="מחיר מינימלי" />
+              <input id="max-range" type="range" min="0" max="1000" value="1000" aria-label="מחיר מקסימלי" />
+            </div>
+            <div class="inputs-row">
+              <input id="min-price" type="number" min="0" placeholder="מינ' ₪" />
+              <input id="max-price" type="number" min="0" placeholder="מקס' ₪" />
+            </div>
+            <button id="reset-filters" class="btn-outline">איפוס</button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="products-area">
+        <div id="products-grid" class="products-grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  
+
+  <div id="product-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content" role="document">
+      <button class="modal-close" data-close aria-label="סגירה">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <footer id="main-footer" role="contentinfo"></footer>
+
+  <script type="module" src="../ts/main.js"></script>
+  <script type="module" src="../ts/products.js"></script>
+</body>
+</html>
